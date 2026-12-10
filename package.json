@@ -1,0 +1,29 @@
+{
+  "name": "repo",
+  "version": "1.0.0",
+  "description": "A simple unblocked games template for free use and any edition.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samuelparknovember2013-ui/Supernova-V2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/samuelparknovember2013-ui/Supernova-V2/issues"
+  },
+  "homepage": "https://github.com/samuelparknovember2013-ui/Supernova-V2#readme",
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@netlify/functions": "^6.2.0",
+    "drizzle-orm": "^1.0.0-beta.22"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^1.0.0-beta.22"
+  }
+}

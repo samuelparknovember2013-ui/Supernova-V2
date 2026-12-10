@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supernova Arcade — press play, ignore responsibilities</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="brand-orb">✦</span>
+      <span class="brand-text">SUPERNOVA<small>ARCADE</small></span>
+    </a>
+    <nav class="top-actions">
+      <button class="btn" id="copyBtn" type="button">🔗 Copy link</button>
+      <button class="btn btn-ghost" id="randomBtn" type="button">🎲 I'm bored</button>
+      <button class="btn btn-hot" id="addBtn" type="button">＋ Add a game</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="hero-kicker" id="kicker">Homework can wait. Probably.</p>
+    <h1 class="hero-title">Pick a game.<br /><span class="wiggle">Lose track of time.</span></h1>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>★ INSERT COIN</span><span>★ NO QUARTERS REQUIRED</span><span>★ HIGH SCORES ARE A STATE OF MIND</span><span>★ ONE MORE ROUND</span><span>★ RAGE QUITTING IS CARDIO</span>
+        <span>★ INSERT COIN</span><span>★ NO QUARTERS REQUIRED</span><span>★ HIGH SCORES ARE A STATE OF MIND</span><span>★ ONE MORE ROUND</span><span>★ RAGE QUITTING IS CARDIO</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <label class="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Search the vault…" autocomplete="off" />
+      </label>
+      <div class="chips" role="tablist" id="chips">
+        <button class="chip active" data-filter="all" type="button">Everything</button>
+        <button class="chip" data-filter="game" type="button">Games</button>
+        <button class="chip" data-filter="app" type="button">Apps</button>
+        <button class="chip" data-filter="mine" type="button">Added by you</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing here yet… <button class="linkish" id="emptyAdd" type="button">add the first one</button> 👀</p>
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year"></span> Supernova Arcade · Made for pressing buttons · No refunds on lost time</p>
+  </footer>
+
+  <!-- Player -->
+  <div class="player" id="player" hidden>
+    <div class="player-bar">
+      <div class="player-title"><img id="playerLogo" alt="" /><span id="playerName"></span></div>
+      <div class="player-actions">
+        <button class="btn btn-small" id="fsBtn" type="button">⛶ Fullscreen</button>
+        <a class="btn btn-small" id="newTabBtn" target="_blank" rel="noopener">↗ New tab</a>
+        <button class="btn btn-small btn-hot" id="closeBtn" type="button">✕ Exit</button>
+      </div>
+    </div>
+    <div class="player-stage">
+      <div class="loading" id="loading">
+        <div class="loading-orb">🕹️</div>
+        <p id="loadingText">Warming up the pixels…</p>
+        <p class="loading-hint">Blank screen? Some games refuse to be embedded — hit <b>↗ New tab</b>.</p>
+      </div>
+      <iframe id="frame" title="Game" allow="fullscreen; autoplay; gamepad; pointer-lock; clipboard-write" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <!-- Add game dialog -->
+  <dialog class="modal" id="addModal">
+    <form id="addForm" method="dialog">
+      <h2>Drop a game in the machine 🪙</h2>
+      <label>Game name
+        <input name="title" required maxlength="60" placeholder="e.g. Cookie Clicker" />
+      </label>
+      <label>Link to the game
+        <input name="url" required placeholder="https://…" inputmode="url" />
+      </label>
+      <label>Hype line <span class="opt">(optional)</span>
+        <input name="tagline" maxlength="100" placeholder="Click cookie. Become god." />
+      </label>
+      <fieldset>
+        <legend>Backup emoji <span class="opt">(if the logo won't load)</span></legend>
+        <div class="emoji-pick" id="emojiPick"></div>
+      </fieldset>
+      <div class="preview" id="addPreview">
+        <img alt="" id="previewLogo" />
+        <span>Logo is grabbed automatically from the site ✨</span>
+      </div>
+      <p class="form-error" id="formError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" value="cancel" type="button" id="cancelAdd">Nah</button>
+        <button class="btn btn-hot" type="submit" id="submitAdd">Add it! 🚀</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
